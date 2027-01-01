@@ -39,6 +39,7 @@ The device must be on Android/ADB with:
 It runs cc_passthrough on port 39527, forwards ADB TCP 39527, performs stage-0, dumps RPMB, and calls perform_relock.
 
 Fastboot commands the script prints after relocking
+
 adb reboot bootloader
 fastboot oem device-info
 Expect the locked flags to be restored / green.
