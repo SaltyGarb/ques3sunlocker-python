@@ -40,17 +40,17 @@ It runs cc_passthrough on port 39527, forwards ADB TCP 39527, performs stage-0, 
 
 Fastboot commands the script prints after relocking
 
-adb reboot bootloader
-fastboot oem device-info
-Expect the locked flags to be restored / green.
+- adb reboot bootloader
+- fastboot oem device-info
+  Expect the locked flags to be restored / green.
 
 Then, because relocking changes the Keymaster-bound /data encryption state:
-fastboot erase metadata userdata vision misc
-fastboot reboot
+- fastboot erase metadata userdata vision misc
+- fastboot reboot
 Earlier generic fastboot verification commands
-adb reboot bootloader
-fastboot oem device-info
-fastboot getvar all
+- adb reboot bootloader
+- fastboot oem device-info
+- fastboot getvar all
 Earlier notes also referenced fastboot oem device-info to check unlocked: no / green after relock. The standard fastboot flashing lock / fastboot oem lock was not the path used by panther_relock.py; this device used the Keymaster/RPMB relock because of the custom unlock path.
 Again: only run these when stock boot, vbmeta, and system are restored, and be aware the factory wipe erases /data
 
